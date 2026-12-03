@@ -1,0 +1,18 @@
+ref:
+  as: gcp-crio-wif-prepare
+  from_image:
+    namespace: cri-o
+    name: gcloud-base
+    tag: latest
+  commands: gcp-crio-wif-prepare-commands.sh
+  credentials:
+  - as: provider
+    collection: test-platform-infra
+    field: wif_provider
+    group: shared-gcp-aws-sts
+    mount_path: /var/run/gcp-wif
+  resources:
+    requests:
+      cpu: 100m
+      memory: 200Mi
+  documentation: Use the shared AWS-backed GCP sign-in helper and verify CRI-O resource names are unused.
